@@ -20,7 +20,7 @@ jobs:
           pip install -r backend/requirements.txt
       - name: Run pytest suite
         working-directory: backend
-        run: pytest tests -v
+        run: python -m pytest tests -v
 
   frontend-build:
     runs-on: ubuntu-latest

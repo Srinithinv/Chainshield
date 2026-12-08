@@ -1,6 +1,7 @@
 """Database engine, session management, and SQLite pragma setup."""
 
 from collections.abc import Generator
+from pathlib import Path
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -15,6 +16,9 @@ class Base(DeclarativeBase):
 def build_engine(database_url: str | None = None) -> Engine:
     """Create a SQLAlchemy engine configured for SQLite WAL + FK enforcement."""
     url = database_url or settings.effective_database_url
+    if url.startswith("sqlite:///") and not url.endswith(":memory:"):
+        raw_path = url.removeprefix("sqlite:///")
+        Path(raw_path).parent.mkdir(parents=True, exist_ok=True)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine = create_engine(url, connect_args=connect_args, future=True)
 

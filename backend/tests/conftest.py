@@ -7,7 +7,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import settings
+import app.db as app_db
 from app.db import Base, build_engine, get_db
+import app.main as app_main
 from app.main import create_app
 from app.modules.auth.service import login_rate_limiter
 
@@ -27,6 +29,8 @@ def client(test_db_path: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     login_rate_limiter.reset()
 
     test_engine = build_engine(f"sqlite:///{test_db_path.as_posix()}")
+    monkeypatch.setattr(app_db, "engine", test_engine)
+    monkeypatch.setattr(app_main, "engine", test_engine)
     TestingSessionLocal = sessionmaker(
         bind=test_engine, autoflush=False, autocommit=False, future=True
     )

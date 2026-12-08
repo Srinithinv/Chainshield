@@ -1,0 +1,52 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sample-spdx-inventory",
+  "documentDescribes": ["SPDXRef-App"],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-App",
+      "name": "sample-spdx-app",
+      "versionInfo": "1.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Django",
+      "name": "Django",
+      "versionInfo": "4.2.7",
+      "licenseConcluded": "BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/django@4.2.7"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Sqlparse",
+      "name": "sqlparse",
+      "versionInfo": "0.4.4",
+      "licenseConcluded": "BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/sqlparse@0.4.4"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-App",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Django"
+    },
+    {
+      "spdxElementId": "SPDXRef-Django",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Sqlparse"
+    }
+  ]
+}

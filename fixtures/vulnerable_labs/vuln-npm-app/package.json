@@ -1,0 +1,11 @@
+{
+  "name": "vuln-npm-lab-fixture",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "node -e \"console.log('simulated untrusted lifecycle hook')\""
+  },
+  "dependencies": {
+    "axios": "1.6.0",
+    "lodash": "4.17.20"
+  }
+}
